@@ -18,6 +18,10 @@ int main(int argc, char **argv) {
   }
 
   struct hashmap *map = hm_init();
+  if (map == nullptr) {
+    fprintf(stderr, "hm_init() failed");
+    return 1;
+  }
 
   int key = 0;
   while (fscanf(fp, "%d", &key) != EOF) {
