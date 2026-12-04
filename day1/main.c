@@ -19,7 +19,7 @@ int main(int argc, char **argv) {
 
   struct hashmap *map = hm_init();
   if (map == nullptr) {
-    fprintf(stderr, "hm_init() failed");
+    fprintf(stderr, "hm_init() failed\n");
     return 1;
   }
 
@@ -31,11 +31,21 @@ int main(int argc, char **argv) {
   fclose(fp);
 
   int *nums = part1(map);
+  if (nums == nullptr) {
+    fprintf(stderr, "part1() failed\n");
+    return 1;
+  }
+
   printf("[part 1]: %d * %d * %d = %d\n", nums[0], nums[1], nums[2],
          nums[0] * nums[1] * nums[2]);
   free(nums);
 
   nums = part2(map);
+  if (nums == nullptr) {
+    fprintf(stderr, "part2() failed\n");
+    return 1;
+  }
+
   printf("[part 2]: %d * %d * %d = %d\n", nums[0], nums[1], nums[2],
          nums[0] * nums[1] * nums[2]);
   free(nums);
@@ -46,6 +56,10 @@ int main(int argc, char **argv) {
 
 int *part1(struct hashmap *map) {
   int *nums = calloc(3, sizeof(int));
+  if (nums == nullptr) {
+    return nullptr;
+  }
+
   for (int key = 0; (size_t)key < map->capacity; ++key) {
     int value = hm_get(map, key);
     if (value == 0)
@@ -73,6 +87,10 @@ int *part1(struct hashmap *map) {
 
 int *part2(struct hashmap *map) {
   int *nums = calloc(3, sizeof(int));
+  if (nums == nullptr) {
+    return nullptr;
+  }
+
   for (int key = 0; (size_t)key < map->capacity; ++key) {
     int value = hm_get(map, key);
     if (value == 0)
