@@ -51,5 +51,8 @@ Module.symvers
 Mkfile.old
 dkms.conf
 
+# Advent of Code input files
+*.txt
+
 # debug information files
 *.dwo
